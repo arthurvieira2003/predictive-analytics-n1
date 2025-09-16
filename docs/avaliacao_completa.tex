@@ -1,0 +1,549 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+
+\geometry{margin=2.5cm}
+
+% Configuração para código
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    backgroundcolor=\color{gray!10},
+    language=Python,
+    showstringspaces=false,
+    tabsize=2
+}
+
+\title{Análise Preditiva com Bancos NoSQL\\Sistema de Recomendação E-commerce}
+\author{Arthur Henrique Tscha Vieira e Rafael Rodrigues Ferreira de Andrade}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+\newpage
+
+\section{Conceitos e Tipos de Análise de Dados}
+
+\subsection{Análise Descritiva}
+\textbf{Conceito}: Foca em descrever e resumir dados históricos para entender o que aconteceu no passado.
+
+\textbf{Exemplos}:
+\begin{itemize}
+    \item Relatórios de vendas mensais
+    \item Dashboards com KPIs de performance
+    \item Análise de tendências de tráfego web
+    \item Estatísticas de uso de aplicativos
+\end{itemize}
+
+\subsection{Análise Diagnóstica}
+\textbf{Conceito}: Investiga as causas dos eventos, respondendo "por que algo aconteceu".
+
+\textbf{Exemplos}:
+\begin{itemize}
+    \item Análise de churn de clientes
+    \item Investigação de quedas de performance
+    \item Análise de causa raiz de problemas
+    \item Comparação de campanhas de marketing
+\end{itemize}
+
+\subsection{Análise Preditiva}
+\textbf{Conceito}: Utiliza dados históricos e algoritmos de machine learning para prever eventos futuros.
+
+\textbf{Exemplos}:
+\begin{itemize}
+    \item Previsão de demanda de produtos
+    \item Predição de falhas em equipamentos
+    \item Análise de risco de crédito
+    \item Recomendação de produtos
+\end{itemize}
+
+\section{Domínio de Problema: Sistema de Recomendação para E-commerce}
+
+\subsection{Contexto do Problema}
+
+\subsubsection{Descrição}
+O domínio escolhido é um \textbf{Sistema de Recomendação Inteligente para E-commerce} que visa personalizar a experiência do cliente através de análise preditiva de comportamento de compra e preferências.
+
+\subsubsection{Justificativa da Escolha}
+Este domínio é ideal para análise preditiva pois:
+\begin{itemize}
+    \item Gera grandes volumes de dados (big data)
+    \item Requer processamento em tempo real
+    \item Combina classificação e predição
+    \item Tem impacto direto no negócio (ROI)
+    \item Permite integração com múltiplas fontes de dados
+\end{itemize}
+
+\subsection{Tipos de Análise Preditiva Aplicados}
+
+\subsubsection{Classificação}
+\textbf{Objetivo}: Categorizar clientes e produtos
+
+\textbf{Exemplos}:
+\begin{itemize}
+    \item \textbf{Classificação de Clientes}: VIP, Regular, Potencial, Inativo
+    \item \textbf{Classificação de Produtos}: Alta/Média/Baixa demanda
+    \item \textbf{Classificação de Comportamento}: Comprador impulsivo, pesquisador, comparador
+    \item \textbf{Classificação de Risco}: Alto/Médio/Baixo risco de churn
+\end{itemize}
+
+\subsubsection{Predição}
+\textbf{Objetivo}: Prever eventos futuros e valores
+
+\textbf{Exemplos}:
+\begin{itemize}
+    \item \textbf{Predição de Demanda}: Quantidade de produtos a serem vendidos
+    \item \textbf{Predição de Preferências}: Probabilidade de interesse em produtos
+    \item \textbf{Predição de Lifetime Value}: Valor total do cliente ao longo do tempo
+    \item \textbf{Predição de Churn}: Probabilidade de abandono do cliente
+\end{itemize}
+
+\subsection{Fontes de Dados}
+
+\subsubsection{Dados Estruturados}
+\begin{itemize}
+    \item Histórico de compras
+    \item Dados demográficos dos clientes
+    \item Catálogo de produtos
+    \item Transações financeiras
+\end{itemize}
+
+\subsubsection{Dados Semi-estruturados}
+\begin{itemize}
+    \item Logs de navegação web
+    \item Comportamento em aplicativo móvel
+    \item Avaliações e comentários
+    \item Dados de sessão
+\end{itemize}
+
+\subsubsection{Dados Não-estruturados}
+\begin{itemize}
+    \item Imagens de produtos
+    \item Texto de reviews
+    \item Chat de atendimento
+    \item Redes sociais
+\end{itemize}
+
+\subsection{Métricas de Sucesso}
+
+\subsubsection{Métricas de Negócio}
+\begin{itemize}
+    \item Aumento na taxa de conversão
+    \item Crescimento no ticket médio
+    \item Redução na taxa de churn
+    \item Melhoria na satisfação do cliente
+\end{itemize}
+
+\subsubsection{Métricas Técnicas}
+\begin{itemize}
+    \item Precisão das recomendações
+    \item Cobertura do catálogo
+    \item Diversidade das sugestões
+    \item Tempo de resposta do sistema
+\end{itemize}
+
+\section{Justificativa da Escolha de Modelos de Banco de Dados}
+
+\subsection{Arquitetura Híbrida: MongoDB + PostgreSQL}
+
+\subsubsection{Escolha dos Bancos}
+
+\paragraph{MongoDB (NoSQL - Document Store)}
+\textbf{Justificativa}:
+\begin{itemize}
+    \item \textbf{Flexibilidade de Schema}: Ideal para dados semi-estruturados como logs de navegação, comportamentos de usuário e metadados de produtos
+    \item \textbf{Escalabilidade Horizontal}: Suporta crescimento de dados sem degradação de performance
+    \item \textbf{Performance para Leitura}: Otimizado para consultas complexas em documentos
+    \item \textbf{Suporte a Arrays e Objetos Aninhados}: Perfeito para armazenar histórico de visualizações, preferências e comportamentos
+\end{itemize}
+
+\paragraph{PostgreSQL (Relacional)}
+\textbf{Justificativa}:
+\begin{itemize}
+    \item \textbf{ACID Compliance}: Garante integridade para dados transacionais críticos
+    \item \textbf{Consultas Complexas}: Suporte robusto a JOINs e agregações para relatórios
+    \item \textbf{Extensibilidade}: Suporte a JSON, arrays e tipos customizados
+    \item \textbf{Maturidade}: Ferramentas maduras para backup, replicação e monitoramento
+\end{itemize}
+
+\subsection{Análise por Tipo de Dados}
+
+\subsubsection{Dados Transacionais (PostgreSQL)}
+\textbf{Exemplos}:
+\begin{itemize}
+    \item Pedidos e transações
+    \item Dados de clientes (CPF, endereço, etc.)
+    \item Catálogo de produtos
+    \item Histórico de pagamentos
+\end{itemize}
+
+\textbf{Justificativa}:
+\begin{itemize}
+    \item Requerem consistência forte
+    \item Relacionamentos bem definidos
+    \item Consultas com múltiplos JOINs
+    \item Necessidade de transações ACID
+\end{itemize}
+
+\subsubsection{Dados de Comportamento (MongoDB)}
+\textbf{Exemplos}:
+\begin{itemize}
+    \item Logs de navegação
+    \item Histórico de visualizações
+    \item Interações com produtos
+    \item Dados de sessão
+\end{itemize}
+
+\textbf{Justificativa}:
+\begin{itemize}
+    \item Schema flexível e evolutivo
+    \item Dados semi-estruturados
+    \item Consultas por documento
+    \item Volume alto de inserções
+\end{itemize}
+
+\subsubsection{Dados de Analytics (MongoDB)}
+\textbf{Exemplos}:
+\begin{itemize}
+    \item Métricas de performance
+    \item Dados agregados
+    \item Cache de recomendações
+    \item Features para ML
+\end{itemize}
+
+\textbf{Justificativa}:
+\begin{itemize}
+    \item Estrutura variável
+    \item Consultas otimizadas para analytics
+    \item Facilidade de sharding
+    \item Suporte a geolocalização
+\end{itemize}
+
+\subsection{Benefícios da Arquitetura Híbrida}
+
+\subsubsection{Para Análise Preditiva}
+\begin{enumerate}
+    \item \textbf{Flexibilidade}: Diferentes tipos de dados em seus formatos ideais
+    \item \textbf{Performance}: Otimização específica para cada caso de uso
+    \item \textbf{Escalabilidade}: Crescimento independente de cada componente
+    \item \textbf{Resiliência}: Falha em um sistema não afeta o outro
+\end{enumerate}
+
+\subsubsection{Para o Negócio}
+\begin{enumerate}
+    \item \textbf{Time to Market}: Desenvolvimento mais rápido com ferramentas adequadas
+    \item \textbf{Custo}: Otimização de recursos por tipo de operação
+    \item \textbf{Manutenibilidade}: Separação clara de responsabilidades
+    \item \textbf{Evolução}: Facilidade para adicionar novos tipos de dados
+\end{enumerate}
+
+\section{Modelo de Banco de Dados}
+
+\subsection{MongoDB Collections}
+
+\subsubsection{Collection: users}
+Armazena perfis e comportamentos de clientes com estrutura flexível:
+
+\begin{lstlisting}[language=JavaScript]
+db.users.insertOne({
+  _id: ObjectId("507f1f77bcf86cd799439011"),
+  user_id: "user_12345",
+  profile: {
+    name: "João Silva",
+    email: "joao.silva@email.com",
+    age: 35,
+    gender: "M",
+    location: {
+      city: "São Paulo",
+      state: "SP",
+      coordinates: [-23.5505, -46.6333]
+    },
+    preferences: {
+      categories: ["eletrônicos", "livros", "casa"],
+      price_range: { min: 50, max: 500 },
+      brands: ["Apple", "Samsung", "Amazon"]
+    }
+  },
+  behavior: {
+    total_orders: 15,
+    total_spent: 2500.00,
+    avg_order_value: 166.67,
+    last_login: ISODate("2024-01-15T10:30:00Z"),
+    device_preference: "mobile",
+    session_frequency: "daily"
+  },
+  classification: {
+    customer_tier: "VIP",
+    risk_level: "low",
+    churn_probability: 0.15,
+    lifetime_value: 3500.00
+  }
+});
+\end{lstlisting}
+
+\subsubsection{Collection: products}
+Catálogo de produtos com metadados e performance:
+
+\begin{lstlisting}[language=JavaScript]
+db.products.insertOne({
+  _id: ObjectId("507f1f77bcf86cd799439012"),
+  product_id: "prod_67890",
+  basic_info: {
+    name: "iPhone 15 Pro",
+    category: "eletrônicos",
+    subcategory: "smartphones",
+    brand: "Apple",
+    price: 8999.00,
+    description: "Smartphone Apple iPhone 15 Pro 128GB"
+  },
+  attributes: {
+    color: ["azul", "preto", "branco"],
+    storage: ["128GB", "256GB", "512GB"],
+    features: ["5G", "câmera_pro", "face_id"]
+  },
+  performance: {
+    views_count: 15420,
+    purchases_count: 234,
+    conversion_rate: 0.015,
+    avg_rating: 4.8,
+    reviews_count: 89,
+    demand_level: "high"
+  }
+});
+\end{lstlisting}
+
+\subsection{PostgreSQL Tables}
+
+\subsubsection{Tabela: customers}
+Dados transacionais de clientes:
+
+\begin{lstlisting}[language=SQL]
+CREATE TABLE customers (
+    customer_id SERIAL PRIMARY KEY,
+    user_id VARCHAR(50) UNIQUE NOT NULL,
+    cpf VARCHAR(14) UNIQUE NOT NULL,
+    name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    phone VARCHAR(20),
+    birth_date DATE,
+    gender CHAR(1) CHECK (gender IN ('M', 'F', 'O')),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+\end{lstlisting}
+
+\subsubsection{Tabela: orders}
+Transações de pedidos:
+
+\begin{lstlisting}[language=SQL]
+CREATE TABLE orders (
+    order_id SERIAL PRIMARY KEY,
+    order_number VARCHAR(50) UNIQUE NOT NULL,
+    customer_id INTEGER REFERENCES customers(customer_id),
+    status VARCHAR(20) CHECK (status IN ('pending', 'confirmed', 'processing', 'shipped', 'delivered', 'cancelled')),
+    subtotal DECIMAL(10,2) NOT NULL,
+    discount_amount DECIMAL(10,2) DEFAULT 0,
+    shipping_cost DECIMAL(10,2) DEFAULT 0,
+    tax_amount DECIMAL(10,2) DEFAULT 0,
+    total_amount DECIMAL(10,2) NOT NULL,
+    payment_method VARCHAR(50),
+    payment_status VARCHAR(20) CHECK (payment_status IN ('pending', 'paid', 'failed', 'refunded')),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+\end{lstlisting}
+
+\section{Exemplos de Manipulação de Dados}
+
+\subsection{Operações MongoDB}
+
+\subsubsection{Inserção de Dados}
+\begin{lstlisting}[language=Python]
+def insert_user_data():
+    user_data = {
+        "user_id": "user_67890",
+        "profile": {
+            "name": "Maria Santos",
+            "email": "maria.santos@email.com",
+            "age": 28,
+            "gender": "F",
+            "location": {
+                "city": "Rio de Janeiro",
+                "state": "RJ",
+                "coordinates": [-22.9068, -43.1729]
+            }
+        },
+        "behavior": {
+            "total_orders": 8,
+            "total_spent": 1200.00,
+            "avg_order_value": 150.00,
+            "last_login": datetime.now()
+        }
+    }
+    
+    result = db.users.insert_one(user_data)
+    print(f"Usuário inserido com ID: {result.inserted_id}")
+    return result.inserted_id
+\end{lstlisting}
+
+\subsubsection{Consultas Complexas}
+\begin{lstlisting}[language=Python]
+def get_top_products_by_views():
+    pipeline = [
+        {"$sort": {"performance.views_count": -1}},
+        {"$limit": 10},
+        {"$project": {
+            "product_id": 1,
+            "name": "$basic_info.name",
+            "category": "$basic_info.category",
+            "views": "$performance.views_count",
+            "conversion_rate": "$performance.conversion_rate"
+        }}
+    ]
+    
+    results = db.products.aggregate(pipeline)
+    
+    print("Top 10 produtos mais visualizados:")
+    for product in results:
+        print(f"- {product['name']}: {product['views']} views")
+\end{lstlisting}
+
+\subsection{Operações PostgreSQL}
+
+\subsubsection{Consultas com JOINs}
+\begin{lstlisting}[language=Python]
+def get_customer_purchase_history(customer_id):
+    query = """
+    SELECT o.order_number, o.created_at, o.total_amount, o.status,
+           STRING_AGG(p.name, ', ') as products
+    FROM orders o
+    JOIN order_items oi ON o.order_id = oi.order_id
+    JOIN products p ON oi.product_id = p.product_id
+    WHERE o.customer_id = %s
+    GROUP BY o.order_id, o.order_number, o.created_at, o.total_amount, o.status
+    ORDER BY o.created_at DESC;
+    """
+    
+    cursor.execute(query, (customer_id,))
+    results = cursor.fetchall()
+    
+    print(f"Histórico de compras do cliente {customer_id}:")
+    for order in results:
+        print(f"- Pedido {order['order_number']}: R$ {order['total_amount']:.2f}")
+\end{lstlisting}
+
+\section{Escolha e Justificativa do Ambiente de Dados}
+
+\subsection{Decisão: Data Lakehouse}
+
+\subsubsection{Escolha Final}
+\textbf{Data Lakehouse} foi escolhido como ambiente para abrigar dados brutos e pré-processados para alimentar os modelos de Análise Preditiva.
+
+\subsection{Análise da Opção}
+
+\subsubsection{Data Lakehouse}
+\textbf{Características}:
+\begin{itemize}
+    \item Combina flexibilidade do Data Lake com performance do Data Warehouse
+    \item Suporte a dados estruturados e não-estruturados
+    \item ACID transactions
+    \item Performance otimizada para analytics
+    \item Ideal para machine learning
+\end{itemize}
+
+\textbf{Vantagens}:
+\begin{itemize}
+    \item Melhor dos dois mundos
+    \item Suporte a dados variados
+    \item Performance otimizada
+    \item Governança de dados
+    \item Suporte a machine learning
+\end{itemize}
+
+\textbf{Desvantagens}:
+\begin{itemize}
+    \item Tecnologia mais recente
+    \item Curva de aprendizado
+    \item Menor maturidade de ferramentas
+\end{itemize}
+
+\textbf{Adequação para o Domínio}:
+\begin{itemize}
+    \item Suporte completo aos tipos de dados
+    \item Performance para analytics
+    \item Ideal para ML e AP
+    \item Governança de dados
+\end{itemize}
+
+\subsection{Stack Tecnológica}
+
+\begin{itemize}
+    \item \textbf{Storage Layer}: Apache Delta Lake
+    \item \textbf{Compute Engine}: Apache Spark
+    \item \textbf{Query Engine}: Apache Trino
+    \item \textbf{ML Platform}: MLflow
+\end{itemize}
+
+\subsection{Estrutura de Dados}
+
+\subsubsection{Bronze Layer (Dados Brutos)}
+\begin{itemize}
+    \item \texttt{/bronze/transactions/} - Transações brutas
+    \item \texttt{/bronze/user\_interactions/} - Logs de interação
+    \item \texttt{/bronze/product\_catalog/} - Catálogo de produtos
+    \item \texttt{/bronze/external\_data/} - Dados externos
+\end{itemize}
+
+\subsubsection{Silver Layer (Dados Limpos)}
+\begin{itemize}
+    \item \texttt{/silver/customers/} - Dados de clientes limpos
+    \item \texttt{/silver/products/} - Catálogo validado
+    \item \texttt{/silver/orders/} - Transações processadas
+    \item \texttt{/silver/interactions/} - Interações estruturadas
+\end{itemize}
+
+\subsubsection{Gold Layer (Dados Agregados)}
+\begin{itemize}
+    \item \texttt{/gold/customer\_metrics/} - Métricas de clientes
+    \item \texttt{/gold/product\_analytics/} - Analytics de produtos
+    \item \texttt{/gold/business\_kpis/} - KPIs de negócio
+\end{itemize}
+
+\subsection{Benefícios para Análise Preditiva}
+
+\subsubsection{Flexibilidade de Dados}
+\begin{itemize}
+    \item Suporte a todos os tipos de dados do e-commerce
+    \item Facilita experimentação com novas fontes
+    \item Permite evolução do schema conforme necessário
+\end{itemize}
+
+\subsubsection{Performance Otimizada}
+\begin{itemize}
+    \item Consultas SQL rápidas em grandes volumes
+    \item Otimizações automáticas (Z-ordering, Bloom filters)
+    \item Cache inteligente para consultas frequentes
+\end{itemize}
+
+\subsubsection{Machine Learning Ready}
+\begin{itemize}
+    \item Integração nativa com frameworks de ML
+    \item Suporte a feature stores
+    \item Versionamento de dados e modelos
+    \item Experimentação facilitada
+\end{itemize}
+
+\end{document}
